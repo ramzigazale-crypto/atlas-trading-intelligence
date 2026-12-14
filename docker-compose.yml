@@ -2,15 +2,21 @@ services:
   backend:
     build: ./backend
     env_file:
-      - ./backend/.env
+      - path: ./backend/.env
+        required: false
+    environment:
+      # backend/Dockerfile listens on $PORT (default 10000 for Render);
+      # pin it to 8000 so the published port below actually answers.
+      PORT: "8000"
+      FRONTEND_ORIGINS: http://localhost:3000
     ports:
       - "8000:8000"
     volumes:
       - ./backend:/app
   frontend:
-    image: node:20-alpine
+    image: node:22-alpine
     working_dir: /app
-    command: sh -c "npm install && npm run dev"
+    command: sh -c "npm ci && npm run dev"
     environment:
       NEXT_PUBLIC_API_BASE_URL: http://localhost:8000
     ports:
