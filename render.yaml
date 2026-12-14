@@ -1,0 +1,30 @@
+# Render blueprint for the ATLAS backend.
+# Frontend is on Vercel (root directory: frontend/).
+# Env var VALUES are set in the Render dashboard — never commit secrets.
+services:
+  - type: web
+    name: atlas-trading-intelligence-api
+    runtime: docker
+    plan: free
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: TWELVE_DATA_API_KEY
+        sync: false # set in dashboard
+      - key: FRONTEND_ORIGINS
+        sync: false # e.g. https://atlas-trading-intelligence-alpha.vercel.app,http://localhost:3000
+      - key: ATLAS_API_SHARED_SECRET
+        sync: false # optional; must match Vercel NEXT_PUBLIC_ATLAS_API_KEY
+      - key: QUOTA_CREDITS_PER_MINUTE
+        value: "7"
+      - key: QUOTA_CREDITS_PER_DAY
+        value: "800"
+      # Phase 3 (all optional, safe defaults in code):
+      # ATLAS_DB_PATH — SQLite history/tracker; free-plan disk is
+      # ephemeral, so it resets on redeploy/restart.
+      # NEWS_FEEDS — RSS override (empty = official defaults, off = disable).
+      - key: ATLAS_DB_PATH
+        value: data/atlas.db
