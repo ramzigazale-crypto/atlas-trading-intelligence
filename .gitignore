@@ -1,5 +1,8 @@
 .env
 .env.local
+.env.*
+!.env.example
+!.env.local.example
 .venv/
 __pycache__/
 .pytest_cache/
@@ -8,3 +11,6 @@ node_modules/
 dist/
 *.pyc
 .DS_Store
+# Runtime quota ledger (backend/data/quota_state.json)
+backend/data/
+*.tsbuildinfo
